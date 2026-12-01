@@ -30,3 +30,10 @@ A trie stores strings character by character, so prefix lookups are naturally fa
 - The empty string is a valid key. Inserting `''` makes `has('')` return `true`, and `startsWith('')` always returns `true` (the empty prefix matches everything).
 - Deleting a word that is a prefix of another word only removes the word marker; the branch remains for the longer word.
 - Deleting a word that does not exist returns `false` and leaves the trie unchanged.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
